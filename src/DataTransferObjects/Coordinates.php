@@ -19,11 +19,12 @@ final readonly class Coordinates implements Arrayable, JsonSerializable
         public float $latitude,
         public float $longitude,
     ) {
-        if ($latitude < -90.0 || $latitude > 90.0) {
+        // NAN fails every comparison, so the range checks alone would let it through.
+        if (is_nan($latitude) || $latitude < -90.0 || $latitude > 90.0) {
             throw InvalidCoordinatesException::latitude($latitude);
         }
 
-        if ($longitude < -180.0 || $longitude > 180.0) {
+        if (is_nan($longitude) || $longitude < -180.0 || $longitude > 180.0) {
             throw InvalidCoordinatesException::longitude($longitude);
         }
     }

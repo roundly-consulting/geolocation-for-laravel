@@ -31,6 +31,18 @@ it('rejects a longitude below the minimum', function (): void {
     new Coordinates(0.0, -181.0);
 })->throws(InvalidCoordinatesException::class);
 
+it('rejects a NAN latitude or longitude', function (float $latitude, float $longitude, string $message): void {
+    expect(fn () => new Coordinates($latitude, $longitude))
+        ->toThrow(InvalidCoordinatesException::class, $message);
+})->with([
+    'latitude' => [NAN, 0.0, 'Latitude [NAN] is out of the range [-90, 90].'],
+    'longitude' => [0.0, NAN, 'Longitude [NAN] is out of the range [-180, 180].'],
+]);
+
+it('refuses a NAN radius instead of building a NAN bounding box', function (): void {
+    Coordinates::make(10.0, 10.0)->boundingBox(NAN);
+})->throws(InvalidCoordinatesException::class, 'Latitude [NAN] is out of the range [-90, 90].');
+
 it('measures the great-circle distance between two points', function (): void {
     // Bratislava -> Prague is roughly 290 km.
     $bratislava = new Coordinates(48.1486, 17.1077);

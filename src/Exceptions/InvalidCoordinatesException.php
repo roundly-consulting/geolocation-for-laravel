@@ -8,12 +8,20 @@ final class InvalidCoordinatesException extends GeolocationException
 {
     public static function latitude(float $latitude): self
     {
-        return new self("Latitude [{$latitude}] is out of the range [-90, 90].");
+        return new self('Latitude ['.self::number($latitude).'] is out of the range [-90, 90].');
     }
 
     public static function longitude(float $longitude): self
     {
-        return new self("Longitude [{$longitude}] is out of the range [-180, 180].");
+        return new self('Longitude ['.self::number($longitude).'] is out of the range [-180, 180].');
+    }
+
+    /**
+     * PHP 8.5 warns when NAN is coerced to a string, so it is spelled out.
+     */
+    private static function number(float $value): string
+    {
+        return is_nan($value) ? 'NAN' : (string) $value;
     }
 
     public static function notCoordinates(): self
