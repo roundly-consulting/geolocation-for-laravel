@@ -143,6 +143,11 @@ final readonly class Coordinates implements Arrayable, JsonSerializable
      */
     public function boundingBox(float $radiusKm): BoundingBox
     {
+        // Checked up front: max() with a NAN answers differently across PHP builds.
+        if (is_nan($radiusKm)) {
+            throw InvalidCoordinatesException::radius($radiusKm);
+        }
+
         $angular = max(0.0, $radiusKm * 1000) / self::EARTH_RADIUS_METERS;
         $latitude = deg2rad($this->latitude);
         $minLatitude = $latitude - $angular;

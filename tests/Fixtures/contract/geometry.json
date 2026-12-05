@@ -3889,7 +3889,7 @@
                 "0"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -4084,7 +4084,7 @@
                 "17.1077"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -4279,7 +4279,7 @@
                 "14.4378"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -4474,7 +4474,7 @@
                 "0"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -4669,7 +4669,7 @@
                 "0"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -4864,7 +4864,7 @@
                 "179.9999"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -5059,7 +5059,7 @@
                 "180"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -5254,7 +5254,7 @@
                 "-180"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -5449,7 +5449,7 @@
                 "179.5"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -5644,7 +5644,7 @@
                 "-179.5"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -5839,7 +5839,7 @@
                 "151.2093"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -6034,7 +6034,7 @@
                 "-74.006"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -6229,7 +6229,7 @@
                 "1.0e-5"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -6424,7 +6424,7 @@
                 "-0.0"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -6619,7 +6619,7 @@
                 "90"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         },
         {
             "center": [
@@ -6814,7 +6814,7 @@
                 "10"
             ],
             "radius": "NAN",
-            "error": "Latitude [NAN] is out of the range [-90, 90]."
+            "error": "Radius [NAN] is not a number."
         }
     ],
     "within": [

@@ -16,6 +16,11 @@ final class InvalidCoordinatesException extends GeolocationException
         return new self('Longitude ['.self::number($longitude).'] is out of the range [-180, 180].');
     }
 
+    public static function radius(float $radiusKm): self
+    {
+        return new self('Radius ['.self::number($radiusKm).'] is not a number.');
+    }
+
     /**
      * PHP 8.5 warns when NAN is coerced to a string, so it is spelled out.
      */

@@ -54,6 +54,61 @@ function geolocationContract(string $name, string $actual): void
     expect($actual)->toBe((string) file_get_contents($path), "contract fixture [{$name}]");
 }
 
+/**
+ * As geolocationContract(), for trigonometry: sin, cos, atan2 and friends come from the platform's
+ * libm, which may differ in the last bit between macOS and glibc, so numbers (bare or inside a
+ * JSON string) match within a relative 1e-12 and everything else exactly.
+ *
+ * @param  array<mixed>  $actual
+ */
+function geolocationContractClose(string $name, array $actual): void
+{
+    $path = __DIR__.'/../Fixtures/contract/'.$name;
+
+    if (getenv('GEOLOCATION_WRITE_CONTRACT') === '1') {
+        @mkdir(dirname($path), 0777, true);
+        file_put_contents($path, geolocationContractJson($actual));
+    }
+
+    $expected = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
+
+    expect(geolocationContractMatches($expected, json_decode(geolocationContractJson($actual), true, flags: JSON_THROW_ON_ERROR)))
+        ->toBeTrue("contract fixture [{$name}]");
+}
+
+function geolocationContractMatches(mixed $expected, mixed $actual): bool
+{
+    if (is_array($expected) && is_array($actual)) {
+        if (array_keys($expected) !== array_keys($actual)) {
+            return false;
+        }
+
+        foreach ($expected as $key => $value) {
+            if (! geolocationContractMatches($value, $actual[$key])) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    if (is_string($expected) && is_string($actual) && $expected !== $actual) {
+        $decodedExpected = json_decode($expected, true);
+        $decodedActual = json_decode($actual, true);
+
+        return $decodedExpected !== null && $decodedActual !== null && ! is_string($decodedExpected)
+            && geolocationContractMatches($decodedExpected, $decodedActual);
+    }
+
+    if ((is_int($expected) || is_float($expected)) && (is_int($actual) || is_float($actual))) {
+        $difference = abs((float) $expected - (float) $actual);
+
+        return $difference <= 1e-12 || $difference <= 1e-12 * max(abs((float) $expected), abs((float) $actual));
+    }
+
+    return $expected === $actual;
+}
+
 /** @param array<mixed> $value */
 function geolocationContractJson(array $value): string
 {
@@ -168,14 +223,14 @@ it('pins the geometry', function (): void {
         $construct[] = ['input' => $pair] + geolocationContractOutcome(fn (): Coordinates => $point($pair));
     }
 
-    geolocationContract('geometry.json', geolocationContractJson([
+    geolocationContractClose('geometry.json', [
         'polygons' => $polygons,
         'probes' => $probes,
         'pairs' => $pairs,
         'boxes' => $boxes,
         'within' => $within,
         'construct' => $construct,
-    ]));
+    ]);
 });
 
 it('pins the wire form of every dto and its cache read-back', function (): void {

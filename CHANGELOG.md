@@ -9,7 +9,8 @@ All notable changes to `geolocation-for-laravel` are documented in this file. Th
 ### Fixed
 
 - `Coordinates` refused out-of-range values but accepted `NAN` (it fails every comparison), so a `NAN` radius gave a
-  `NAN` bounding box. `NAN` is now refused with the same `InvalidCoordinatesException`.
+  `NAN` bounding box. `NAN` is now refused with the same `InvalidCoordinatesException`, and so is a `NAN` radius
+  (`Radius [NAN] is not a number.`).
 
 ## 3.0.0 - 2026-11-07
 

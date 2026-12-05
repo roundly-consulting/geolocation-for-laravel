@@ -41,7 +41,7 @@ it('rejects a NAN latitude or longitude', function (float $latitude, float $long
 
 it('refuses a NAN radius instead of building a NAN bounding box', function (): void {
     Coordinates::make(10.0, 10.0)->boundingBox(NAN);
-})->throws(InvalidCoordinatesException::class, 'Latitude [NAN] is out of the range [-90, 90].');
+})->throws(InvalidCoordinatesException::class, 'Radius [NAN] is not a number.');
 
 it('measures the great-circle distance between two points', function (): void {
     // Bratislava -> Prague is roughly 290 km.

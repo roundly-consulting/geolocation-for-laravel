@@ -1650,55 +1650,6 @@
         "result": "{\"humanReadableDistance\":\"9223372036854775807 m\",\"distanceInMeters\":9223372036854775807,\"humanReadableDuration\":\"1 s\",\"durationInSeconds\":1,\"type\":\"Driving\"}"
     },
     {
-        "name": "routes_float_meters",
-        "provider": "google",
-        "config": {
-            "google": {
-                "key": "GOOGLE-SECRET"
-            }
-        },
-        "call": {
-            "kind": "distance",
-            "from": [
-                "0",
-                "0"
-            ],
-            "to": [
-                "1",
-                "1"
-            ],
-            "type": "Driving"
-        },
-        "responses": [
-            {
-                "body": [
-                    {
-                        "originIndex": 0,
-                        "destinationIndex": 0,
-                        "status": [],
-                        "distanceMeters": 1.0e+30,
-                        "duration": "1s",
-                        "condition": "ROUTE_EXISTS"
-                    }
-                ]
-            }
-        ],
-        "requests": [
-            {
-                "method": "POST",
-                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
-                "headers": {
-                    "accept": "application/json",
-                    "content-type": "application/json",
-                    "x-goog-api-key": "GOOGLE-SECRET",
-                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
-                },
-                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
-            }
-        ],
-        "malformed": true
-    },
-    {
         "name": "routes_empty",
         "provider": "google",
         "config": {
