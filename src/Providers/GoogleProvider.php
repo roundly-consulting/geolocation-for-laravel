@@ -154,7 +154,7 @@ final class GoogleProvider implements DistanceProvider, GeolocationProvider
             throw $this->unavailable($e);
         }
 
-        if ($response->failed() || is_array($response->json('error')) || is_array($response->json('0.error'))) {
+        if ($response->failed() || $response->redirect() || is_array($response->json('error')) || is_array($response->json('0.error'))) {
             throw $this->rejected($response);
         }
 
@@ -404,11 +404,13 @@ final class GoogleProvider implements DistanceProvider, GeolocationProvider
 
     /**
      * The Routes API client: the key travels in the `X-Goog-Api-Key` header, and the field
-     * mask is mandatory (the API returns an error without one).
+     * mask is mandatory (the API returns an error without one). Redirects are never followed:
+     * the client would forward that custom header to another host.
      */
     private function routesClient(): PendingRequest
     {
         $client = $this->client(GeolocationConfig::string('geolocation.services.google.routes_url', config('geolocation.services.google.routes_url'), 'https://routes.googleapis.com'))
+            ->withoutRedirecting()
             ->withHeaders(['X-Goog-FieldMask' => self::ROUTE_MATRIX_FIELDS]);
 
         $key = $this->key();

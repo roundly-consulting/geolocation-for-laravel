@@ -18,7 +18,11 @@ use Throwable;
  */
 final class RetryPolicy
 {
-    public static function transient(Throwable $exception): bool
+    /**
+     * A response that is neither successful nor an error (a 3xx a client that follows no
+     * redirects gets) reaches the filter with no exception: never retried.
+     */
+    public static function transient(?Throwable $exception): bool
     {
         return $exception instanceof ConnectionException
             || ($exception instanceof RequestException && $exception->response->serverError());

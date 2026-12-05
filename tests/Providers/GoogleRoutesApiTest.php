@@ -137,6 +137,23 @@ it('names the bare http status when the error has no body', function (): void {
         ->toThrow(ProviderUnavailableException::class, 'Geolocation provider [google] is unavailable: HTTP 502');
 });
 
+/*
+ * The Routes API key travels in the custom `X-Goog-Api-Key` header, which an HTTP client
+ * forwards to a redirect target on another host (it strips only `Authorization`). A redirect
+ * (a misconfigured routes_url, a proxy) is never followed: it reads as a rejected request.
+ */
+it('never follows a redirect with the routes api key', function (): void {
+    Http::fake([
+        'routes.googleapis.com/*' => Http::response('', 302, ['Location' => 'https://elsewhere.test/collect']),
+        'elsewhere.test/*' => Http::response([routeElement(0, 0, 900, '60s')]),
+    ]);
+
+    expect(fn () => (new GoogleProvider)->distance(new DistanceQuery(1, 2, 3, 4, DistanceType::Driving)))
+        ->toThrow(ProviderUnavailableException::class, 'Geolocation provider [google] is unavailable: HTTP 302');
+
+    Http::assertNotSent(fn (Request $request): bool => str_contains($request->url(), 'elsewhere.test'));
+});
+
 it('answers null for a leg without a route', function (array $element): void {
     Http::fake(['routes.googleapis.com/*' => Http::response([$element])]);
 

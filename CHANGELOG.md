@@ -8,6 +8,9 @@ All notable changes to `geolocation-for-laravel` are documented in this file. Th
 
 ### Fixed
 
+- The Google Routes API request followed redirects, and the HTTP client forwards the custom `X-Goog-Api-Key` header to
+  a redirect target on another host. Redirects are no longer followed: a `3xx` is a `ProviderUnavailableException`
+  (`HTTP 302`) instead of a `TypeError` from the retry filter.
 - `Coordinates` refused out-of-range values but accepted `NAN` (it fails every comparison), so a `NAN` radius gave a
   `NAN` bounding box. `NAN` is now refused with the same `InvalidCoordinatesException`, and so is a `NAN` radius
   (`Radius [NAN] is not a number.`).
