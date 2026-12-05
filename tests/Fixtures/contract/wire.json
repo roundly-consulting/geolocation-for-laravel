@@ -1,0 +1,264 @@
+{
+    "encode": [
+        {
+            "kind": "coordinates",
+            "input": [
+                "48.0",
+                "-0.0"
+            ],
+            "json": "{\"latitude\":48,\"longitude\":-0}",
+            "json_unescaped": "{\"latitude\":48,\"longitude\":-0}",
+            "pretty": "{\n    \"latitude\": 48,\n    \"longitude\": -0\n}"
+        },
+        {
+            "kind": "coordinates",
+            "input": [
+                "1.0e-5",
+                "0.30000000000000004"
+            ],
+            "json": "{\"latitude\":1.0e-5,\"longitude\":0.30000000000000004}",
+            "json_unescaped": "{\"latitude\":1.0e-5,\"longitude\":0.30000000000000004}",
+            "pretty": "{\n    \"latitude\": 1.0e-5,\n    \"longitude\": 0.30000000000000004\n}"
+        },
+        {
+            "kind": "coordinates",
+            "input": [
+                "-90",
+                "180"
+            ],
+            "json": "{\"latitude\":-90,\"longitude\":180}",
+            "json_unescaped": "{\"latitude\":-90,\"longitude\":180}",
+            "pretty": "{\n    \"latitude\": -90,\n    \"longitude\": 180\n}"
+        },
+        {
+            "kind": "bounding_box",
+            "input": [
+                "-1.5",
+                "179.5",
+                "1.5",
+                "-179.5"
+            ],
+            "json": "{\"minLatitude\":-1.5,\"minLongitude\":179.5,\"maxLatitude\":1.5,\"maxLongitude\":-179.5}",
+            "json_unescaped": "{\"minLatitude\":-1.5,\"minLongitude\":179.5,\"maxLatitude\":1.5,\"maxLongitude\":-179.5}",
+            "pretty": "{\n    \"minLatitude\": -1.5,\n    \"minLongitude\": 179.5,\n    \"maxLatitude\": 1.5,\n    \"maxLongitude\": -179.5\n}"
+        },
+        {
+            "kind": "location",
+            "input": {
+                "humanReadable": "Žilina, Slovakia / \"SK\"",
+                "street": "Hlavná 1",
+                "city": "Žilina",
+                "region": "Žilinský kraj",
+                "postalCode": "010 01",
+                "countryIsoCode": "SK",
+                "latitude": 49.2231,
+                "longitude": 18.7394,
+                "timezone": "Europe/Bratislava",
+                "type": "Geolocation"
+            },
+            "json": "{\"humanReadable\":\"\\u017dilina, Slovakia \\/ \\\"SK\\\"\",\"street\":\"Hlavn\\u00e1 1\",\"city\":\"\\u017dilina\",\"region\":\"\\u017dilinsk\\u00fd kraj\",\"postalCode\":\"010 01\",\"countryIsoCode\":\"SK\",\"latitude\":49.2231,\"longitude\":18.7394,\"timezone\":\"Europe\\/Bratislava\",\"type\":\"Geolocation\"}",
+            "json_unescaped": "{\"humanReadable\":\"Žilina, Slovakia / \\\"SK\\\"\",\"street\":\"Hlavná 1\",\"city\":\"Žilina\",\"region\":\"Žilinský kraj\",\"postalCode\":\"010 01\",\"countryIsoCode\":\"SK\",\"latitude\":49.2231,\"longitude\":18.7394,\"timezone\":\"Europe/Bratislava\",\"type\":\"Geolocation\"}",
+            "pretty": "{\n    \"humanReadable\": \"\\u017dilina, Slovakia / \\\"SK\\\"\",\n    \"street\": \"Hlavn\\u00e1 1\",\n    \"city\": \"\\u017dilina\",\n    \"region\": \"\\u017dilinsk\\u00fd kraj\",\n    \"postalCode\": \"010 01\",\n    \"countryIsoCode\": \"SK\",\n    \"latitude\": 49.2231,\n    \"longitude\": 18.7394,\n    \"timezone\": \"Europe/Bratislava\",\n    \"type\": \"Geolocation\"\n}"
+        },
+        {
+            "kind": "location",
+            "input": {
+                "humanReadable": "",
+                "street": "",
+                "city": "",
+                "region": "",
+                "postalCode": "",
+                "countryIsoCode": "",
+                "latitude": 0,
+                "longitude": 0,
+                "timezone": "",
+                "type": "IP"
+            },
+            "json": "{\"humanReadable\":\"\",\"street\":\"\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"\",\"latitude\":0,\"longitude\":0,\"timezone\":\"\",\"type\":\"IP\"}",
+            "json_unescaped": "{\"humanReadable\":\"\",\"street\":\"\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"\",\"latitude\":0,\"longitude\":0,\"timezone\":\"\",\"type\":\"IP\"}",
+            "pretty": "{\n    \"humanReadable\": \"\",\n    \"street\": \"\",\n    \"city\": \"\",\n    \"region\": \"\",\n    \"postalCode\": \"\",\n    \"countryIsoCode\": \"\",\n    \"latitude\": 0,\n    \"longitude\": 0,\n    \"timezone\": \"\",\n    \"type\": \"IP\"\n}"
+        },
+        {
+            "kind": "location",
+            "input": {
+                "humanReadable": "Default",
+                "street": "",
+                "city": "",
+                "region": "",
+                "postalCode": "",
+                "countryIsoCode": "SK",
+                "latitude": 48,
+                "longitude": 17,
+                "timezone": "",
+                "type": "Default"
+            },
+            "json": "{\"humanReadable\":\"Default\",\"street\":\"\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17,\"timezone\":\"\",\"type\":\"Default\"}",
+            "json_unescaped": "{\"humanReadable\":\"Default\",\"street\":\"\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17,\"timezone\":\"\",\"type\":\"Default\"}",
+            "pretty": "{\n    \"humanReadable\": \"Default\",\n    \"street\": \"\",\n    \"city\": \"\",\n    \"region\": \"\",\n    \"postalCode\": \"\",\n    \"countryIsoCode\": \"SK\",\n    \"latitude\": 48,\n    \"longitude\": 17,\n    \"timezone\": \"\",\n    \"type\": \"Default\"\n}"
+        },
+        {
+            "kind": "distance",
+            "input": {
+                "humanReadableDistance": "133 km",
+                "distanceInMeters": 133000,
+                "humanReadableDuration": "1 hour 30 mins",
+                "durationInSeconds": 5400,
+                "type": "Driving"
+            },
+            "json": "{\"humanReadableDistance\":\"133 km\",\"distanceInMeters\":133000,\"humanReadableDuration\":\"1 hour 30 mins\",\"durationInSeconds\":5400,\"type\":\"Driving\"}",
+            "json_unescaped": "{\"humanReadableDistance\":\"133 km\",\"distanceInMeters\":133000,\"humanReadableDuration\":\"1 hour 30 mins\",\"durationInSeconds\":5400,\"type\":\"Driving\"}",
+            "pretty": "{\n    \"humanReadableDistance\": \"133 km\",\n    \"distanceInMeters\": 133000,\n    \"humanReadableDuration\": \"1 hour 30 mins\",\n    \"durationInSeconds\": 5400,\n    \"type\": \"Driving\"\n}"
+        },
+        {
+            "kind": "distance",
+            "input": {
+                "humanReadableDistance": "0 m",
+                "distanceInMeters": 0,
+                "humanReadableDuration": "0 s",
+                "durationInSeconds": 0,
+                "type": "Walking"
+            },
+            "json": "{\"humanReadableDistance\":\"0 m\",\"distanceInMeters\":0,\"humanReadableDuration\":\"0 s\",\"durationInSeconds\":0,\"type\":\"Walking\"}",
+            "json_unescaped": "{\"humanReadableDistance\":\"0 m\",\"distanceInMeters\":0,\"humanReadableDuration\":\"0 s\",\"durationInSeconds\":0,\"type\":\"Walking\"}",
+            "pretty": "{\n    \"humanReadableDistance\": \"0 m\",\n    \"distanceInMeters\": 0,\n    \"humanReadableDuration\": \"0 s\",\n    \"durationInSeconds\": 0,\n    \"type\": \"Walking\"\n}"
+        }
+    ],
+    "locations": [
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48.14,\"longitude\":17.1,\"timezone\":\"\",\"type\":\"IP\"}",
+            "result": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48.14,\"longitude\":17.1,\"timezone\":\"\",\"type\":\"IP\"}"
+        },
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":\"48.14\",\"longitude\":\" 17\",\"timezone\":\"\",\"type\":\"Geolocation\"}",
+            "result": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48.14,\"longitude\":17,\"timezone\":\"\",\"type\":\"Geolocation\"}"
+        },
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17,\"timezone\":\"Europe/Bratislava\",\"type\":\"Default\"}",
+            "result": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17,\"timezone\":\"Europe\\/Bratislava\",\"type\":\"Default\"}"
+        },
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":\"1e3\",\"longitude\":\"0x1A\",\"timezone\":\"\",\"type\":\"IP\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":true,\"longitude\":1,\"timezone\":\"\",\"type\":\"IP\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17,\"timezone\":null,\"type\":\"IP\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17,\"timezone\":\"\",\"type\":\"Ip\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadable\":\"Bratislava\",\"street\":\"\",\"city\":\"Bratislava\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17,\"timezone\":\"\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadable\":7,\"street\":\"\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"\",\"latitude\":1,\"longitude\":1,\"timezone\":\"\",\"type\":\"IP\"}",
+            "result": null
+        },
+        {
+            "payload": "[]",
+            "result": null
+        },
+        {
+            "payload": "\"Bratislava\"",
+            "result": null
+        },
+        {
+            "payload": "null",
+            "result": null
+        }
+    ],
+    "distances": [
+        {
+            "payload": "{\"humanReadableDistance\":\"1 km\",\"distanceInMeters\":1000,\"humanReadableDuration\":\"1 min\",\"durationInSeconds\":60,\"type\":\"Walking\"}",
+            "result": "{\"humanReadableDistance\":\"1 km\",\"distanceInMeters\":1000,\"humanReadableDuration\":\"1 min\",\"durationInSeconds\":60,\"type\":\"Walking\"}"
+        },
+        {
+            "payload": "{\"humanReadableDistance\":\"1 km\",\"distanceInMeters\":1000.0,\"humanReadableDuration\":\"1 min\",\"durationInSeconds\":60,\"type\":\"Walking\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadableDistance\":\"1 km\",\"distanceInMeters\":\"1000\",\"humanReadableDuration\":\"1 min\",\"durationInSeconds\":60,\"type\":\"Walking\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadableDistance\":\"1 km\",\"distanceInMeters\":1000,\"humanReadableDuration\":\"1 min\",\"durationInSeconds\":60,\"type\":\"Cycling\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"humanReadableDistance\":null,\"distanceInMeters\":1000,\"humanReadableDuration\":\"1 min\",\"durationInSeconds\":60,\"type\":\"Driving\"}",
+            "result": null
+        },
+        {
+            "payload": "{\"distanceInMeters\":1000}",
+            "result": null
+        }
+    ],
+    "empty": [
+        {
+            "input": {
+                "humanReadable": "",
+                "street": "",
+                "city": "",
+                "region": "",
+                "postalCode": "",
+                "countryIsoCode": "",
+                "latitude": 0,
+                "longitude": 0,
+                "timezone": "UTC",
+                "type": "IP"
+            },
+            "empty": true
+        },
+        {
+            "input": {
+                "humanReadable": " ",
+                "street": "",
+                "city": "",
+                "region": "",
+                "postalCode": "",
+                "countryIsoCode": "",
+                "latitude": -0,
+                "longitude": 0,
+                "timezone": "",
+                "type": "IP"
+            },
+            "empty": true
+        },
+        {
+            "input": {
+                "humanReadable": "",
+                "street": "",
+                "city": "",
+                "region": "",
+                "postalCode": "",
+                "countryIsoCode": "SK",
+                "latitude": 0,
+                "longitude": 0,
+                "timezone": "",
+                "type": "IP"
+            },
+            "empty": false
+        },
+        {
+            "input": {
+                "humanReadable": "",
+                "street": "",
+                "city": "",
+                "region": "",
+                "postalCode": "",
+                "countryIsoCode": "",
+                "latitude": 0,
+                "longitude": 1.0e-9,
+                "timezone": "",
+                "type": "IP"
+            },
+            "empty": false
+        }
+    ]
+}

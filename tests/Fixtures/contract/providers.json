@@ -1,0 +1,2158 @@
+[
+    {
+        "name": "ipinfo_anonymous",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "ip": "8.8.8.8",
+                    "city": "Mountain View",
+                    "region": "California",
+                    "country": "US",
+                    "loc": "37.4056,-122.0775",
+                    "postal": "94043",
+                    "timezone": "America/Los_Angeles"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Mountain View, California US\",\"street\":\"\",\"city\":\"Mountain View\",\"region\":\"California\",\"postalCode\":\"94043\",\"countryIsoCode\":\"US\",\"latitude\":37.4056,\"longitude\":-122.0775,\"timezone\":\"America\\/Los_Angeles\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ipinfo_token",
+        "provider": "ipinfo",
+        "config": {
+            "ipinfo": {
+                "token": "ipinfo-token",
+                "url": "https://ipinfo.example/v1/"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "2001:4860:4860::8888"
+        },
+        "responses": [
+            {
+                "body": {
+                    "ip": "8.8.8.8",
+                    "city": "Mountain View",
+                    "region": "California",
+                    "country": "US",
+                    "loc": "37.4056,-122.0775",
+                    "postal": "94043",
+                    "timezone": "America/Los_Angeles"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.example/v1/2001:4860:4860::8888/json",
+                "headers": {
+                    "accept": "application/json",
+                    "authorization": "Bearer ipinfo-token"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Mountain View, California US\",\"street\":\"\",\"city\":\"Mountain View\",\"region\":\"California\",\"postalCode\":\"94043\",\"countryIsoCode\":\"US\",\"latitude\":37.4056,\"longitude\":-122.0775,\"timezone\":\"America\\/Los_Angeles\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ipinfo_city_only",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "city": "Brno",
+                    "loc": "49.1951,16.6068"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Brno\",\"street\":\"\",\"city\":\"Brno\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"\",\"latitude\":49.1951,\"longitude\":16.6068,\"timezone\":\"\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ipinfo_loose_types",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "city": 123,
+                    "region": null,
+                    "country": true,
+                    "loc": "48.1abc, 17.1",
+                    "postal": 1.5,
+                    "timezone": false
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"123 1\",\"street\":\"\",\"city\":\"123\",\"region\":\"\",\"postalCode\":\"1.5\",\"countryIsoCode\":\"1\",\"latitude\":48.1,\"longitude\":17.1,\"timezone\":\"\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ipinfo_array_field",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "country": [
+                        "US"
+                    ],
+                    "loc": "1,2"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "malformed": true
+    },
+    {
+        "name": "ipinfo_no_loc",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "10.0.0.1"
+        },
+        "responses": [
+            {
+                "body": {
+                    "ip": "10.0.0.1",
+                    "bogon": true
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/10.0.0.1/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ipinfo_loc_without_comma",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "loc": "37.4"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ipinfo_extra_parts",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "city": "X",
+                    "loc": "1,2,3"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"X\",\"street\":\"\",\"city\":\"X\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"\",\"latitude\":1,\"longitude\":2,\"timezone\":\"\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ipinfo_not_json",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": "<html>nope</html>"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ipinfo_429",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "error": "rate"
+                },
+                "status": 429
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://ipinfo.io/8.8.8.8/json",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ipinfo_bad_ip",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8"
+        },
+        "responses": [],
+        "requests": [],
+        "result": null
+    },
+    {
+        "name": "ipinfo_address_only",
+        "provider": "ipinfo",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "address": "Main St"
+        },
+        "responses": [],
+        "requests": [],
+        "result": null
+    },
+    {
+        "name": "ipinfo_connection",
+        "provider": "ipinfo",
+        "config": {
+            "ipinfo": {
+                "token": "ipinfo-token"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            "connection"
+        ],
+        "requests": [],
+        "unavailable": "Geolocation provider [ipinfo] is unavailable: cURL error 7: Failed to connect for https://ipinfo.io/8.8.8.8/json"
+    },
+    {
+        "name": "ip2location_keyless",
+        "provider": "ip2location",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "ip": "8.8.8.8",
+                    "country_code": "US",
+                    "country_name": "United States of America",
+                    "region_name": "California",
+                    "city_name": "Mountain View",
+                    "latitude": 37.38605,
+                    "longitude": -122.08385,
+                    "zip_code": "94035",
+                    "time_zone": "-07:00",
+                    "asn": "15169"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?ip=8.8.8.8",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Mountain View, California US\",\"street\":\"\",\"city\":\"Mountain View\",\"region\":\"California\",\"postalCode\":\"94035\",\"countryIsoCode\":\"US\",\"latitude\":37.38605,\"longitude\":-122.08385,\"timezone\":\"-07:00\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ip2location_key",
+        "provider": "ip2location",
+        "config": {
+            "ip2location": {
+                "key": "ip2-key/+ x"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "::ffff:8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "ip": "8.8.8.8",
+                    "country_code": "US",
+                    "country_name": "United States of America",
+                    "region_name": "California",
+                    "city_name": "Mountain View",
+                    "latitude": 37.38605,
+                    "longitude": -122.08385,
+                    "zip_code": "94035",
+                    "time_zone": "-07:00",
+                    "asn": "15169"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?key=ip2-key%2F%2B%20x&ip=%3A%3Affff%3A8.8.8.8",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Mountain View, California US\",\"street\":\"\",\"city\":\"Mountain View\",\"region\":\"California\",\"postalCode\":\"94035\",\"countryIsoCode\":\"US\",\"latitude\":37.38605,\"longitude\":-122.08385,\"timezone\":\"-07:00\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ip2location_dashes",
+        "provider": "ip2location",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "country_code": "US",
+                    "region_name": "-",
+                    "city_name": "-",
+                    "latitude": "37.75",
+                    "longitude": " -97.8",
+                    "zip_code": "-",
+                    "time_zone": "-"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?ip=8.8.8.8",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"US\",\"street\":\"\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"US\",\"latitude\":37.75,\"longitude\":-97.8,\"timezone\":\"\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ip2location_private",
+        "provider": "ip2location",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "10.0.0.1"
+        },
+        "responses": [
+            {
+                "body": {
+                    "ip": "10.0.0.1",
+                    "country_code": null,
+                    "region_name": null,
+                    "city_name": null,
+                    "latitude": null,
+                    "longitude": null,
+                    "zip_code": null,
+                    "time_zone": null
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?ip=10.0.0.1",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ip2location_error",
+        "provider": "ip2location",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "error": {
+                        "error_code": 10000,
+                        "error_message": "Invalid API key."
+                    }
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?ip=8.8.8.8",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ip2location_junk_numbers",
+        "provider": "ip2location",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "city_name": "X",
+                    "latitude": "north",
+                    "longitude": "1e1",
+                    "zip_code": 12345,
+                    "time_zone": true
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?ip=8.8.8.8",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"X\",\"street\":\"\",\"city\":\"X\",\"region\":\"\",\"postalCode\":\"12345\",\"countryIsoCode\":\"\",\"latitude\":0,\"longitude\":10,\"timezone\":\"1\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "ip2location_list_body",
+        "provider": "ip2location",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": [
+                    1,
+                    2
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?ip=8.8.8.8",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ip2location_500",
+        "provider": "ip2location",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": "",
+                "status": 500
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://api.ip2location.io/?ip=8.8.8.8",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "ip2location_connection",
+        "provider": "ip2location",
+        "config": {
+            "ip2location": {
+                "key": "ip2-key"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            "connection"
+        ],
+        "requests": [],
+        "unavailable": "Geolocation provider [ip2location] is unavailable: cURL error 7: Failed to connect for https://api.ip2location.io/?key=[redacted]&ip=8.8.8.8"
+    },
+    {
+        "name": "maxmind_web_disabled",
+        "provider": "maxmind_web",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [],
+        "requests": [],
+        "result": null
+    },
+    {
+        "name": "maxmind_web_city",
+        "provider": "maxmind_web",
+        "config": {
+            "maxmind_web": {
+                "enabled": true,
+                "account_id": "12345",
+                "license_key": "mm-license"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "city": {
+                        "geoname_id": 5375480,
+                        "names": {
+                            "en": "Mountain View",
+                            "de": "Mountain View"
+                        }
+                    },
+                    "country": {
+                        "iso_code": "US",
+                        "names": {
+                            "en": "United States"
+                        }
+                    },
+                    "location": {
+                        "latitude": 37.386,
+                        "longitude": -122.0838,
+                        "time_zone": "America/Los_Angeles",
+                        "accuracy_radius": 1000
+                    },
+                    "postal": {
+                        "code": "94035"
+                    },
+                    "subdivisions": [
+                        {
+                            "iso_code": "CA",
+                            "names": {
+                                "en": "California"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://geoip.maxmind.com/geoip/v2.1/city/8.8.8.8",
+                "headers": {
+                    "accept": "application/json",
+                    "authorization": "Basic MTIzNDU6bW0tbGljZW5zZQ=="
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Mountain View, California, US\",\"street\":\"\",\"city\":\"Mountain View\",\"region\":\"California\",\"postalCode\":\"94035\",\"countryIsoCode\":\"US\",\"latitude\":37.386,\"longitude\":-122.0838,\"timezone\":\"America\\/Los_Angeles\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "maxmind_web_insights",
+        "provider": "maxmind_web",
+        "config": {
+            "maxmind_web": {
+                "enabled": true,
+                "account_id": "12345",
+                "license_key": "mm-license",
+                "service": "insights",
+                "base_url": "https://geoip.example/geoip/v2.1/"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "2001:db8::1"
+        },
+        "responses": [
+            {
+                "body": {
+                    "city": {
+                        "geoname_id": 5375480,
+                        "names": {
+                            "en": "Mountain View",
+                            "de": "Mountain View"
+                        }
+                    },
+                    "country": {
+                        "iso_code": "US",
+                        "names": {
+                            "en": "United States"
+                        }
+                    },
+                    "location": {
+                        "latitude": 37.386,
+                        "longitude": -122.0838,
+                        "time_zone": "America/Los_Angeles",
+                        "accuracy_radius": 1000
+                    },
+                    "postal": {
+                        "code": "94035"
+                    },
+                    "subdivisions": [
+                        {
+                            "iso_code": "CA",
+                            "names": {
+                                "en": "California"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://geoip.example/geoip/v2.1/insights/2001:db8::1",
+                "headers": {
+                    "accept": "application/json",
+                    "authorization": "Basic MTIzNDU6bW0tbGljZW5zZQ=="
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Mountain View, California, US\",\"street\":\"\",\"city\":\"Mountain View\",\"region\":\"California\",\"postalCode\":\"94035\",\"countryIsoCode\":\"US\",\"latitude\":37.386,\"longitude\":-122.0838,\"timezone\":\"America\\/Los_Angeles\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "maxmind_web_country_only",
+        "provider": "maxmind_web",
+        "config": {
+            "maxmind_web": {
+                "enabled": true,
+                "account_id": "12345",
+                "license_key": "mm-license"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "country": {
+                        "iso_code": "US"
+                    },
+                    "subdivisions": "none",
+                    "location": {
+                        "latitude": "37.75",
+                        "longitude": null
+                    }
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://geoip.maxmind.com/geoip/v2.1/city/8.8.8.8",
+                "headers": {
+                    "accept": "application/json",
+                    "authorization": "Basic MTIzNDU6bW0tbGljZW5zZQ=="
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"US\",\"street\":\"\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"US\",\"latitude\":37.75,\"longitude\":0,\"timezone\":\"\",\"type\":\"IP\"}"
+    },
+    {
+        "name": "maxmind_web_404",
+        "provider": "maxmind_web",
+        "config": {
+            "maxmind_web": {
+                "enabled": true,
+                "account_id": "12345",
+                "license_key": "mm-license"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": {
+                    "code": "IP_ADDRESS_NOT_FOUND"
+                },
+                "status": 404
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://geoip.maxmind.com/geoip/v2.1/city/8.8.8.8",
+                "headers": {
+                    "accept": "application/json",
+                    "authorization": "Basic MTIzNDU6bW0tbGljZW5zZQ=="
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "maxmind_web_not_json",
+        "provider": "maxmind_web",
+        "config": {
+            "maxmind_web": {
+                "enabled": true,
+                "account_id": "12345",
+                "license_key": "mm-license"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [
+            {
+                "body": "oops"
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://geoip.maxmind.com/geoip/v2.1/city/8.8.8.8",
+                "headers": {
+                    "accept": "application/json",
+                    "authorization": "Basic MTIzNDU6bW0tbGljZW5zZQ=="
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "google_address",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "address": "Hlavná 1, Žilina & co/+"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "OK",
+                    "results": [
+                        {
+                            "formatted_address": "Hlavná 1, 010 01 Žilina, Slovakia",
+                            "address_components": [
+                                {
+                                    "long_name": "1",
+                                    "short_name": "1",
+                                    "types": [
+                                        "street_number"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Hlavná",
+                                    "short_name": "Hlavná",
+                                    "types": [
+                                        "route"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Žilina",
+                                    "short_name": "ZA",
+                                    "types": [
+                                        "locality",
+                                        "political"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Žilinský kraj",
+                                    "short_name": "ZI",
+                                    "types": [
+                                        "administrative_area_level_1",
+                                        "political"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Slovakia",
+                                    "short_name": "SK",
+                                    "types": [
+                                        "country",
+                                        "political"
+                                    ]
+                                },
+                                {
+                                    "long_name": "010 01",
+                                    "short_name": "010 01",
+                                    "types": [
+                                        "postal_code"
+                                    ]
+                                }
+                            ],
+                            "geometry": {
+                                "location": {
+                                    "lat": 49.2231,
+                                    "lng": 18.7394
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=GOOGLE-SECRET&address=Hlavn%C3%A1%201%2C%20%C5%BDilina%20%26%20co%2F%2B",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Hlavn\\u00e1 1, 010 01 \\u017dilina, Slovakia\",\"street\":\"Hlavn\\u00e1\",\"city\":\"\\u017dilina\",\"region\":\"\\u017dilinsk\\u00fd kraj\",\"postalCode\":\"010 01\",\"countryIsoCode\":\"SK\",\"latitude\":49.2231,\"longitude\":18.7394,\"timezone\":\"\",\"type\":\"Geolocation\"}"
+    },
+    {
+        "name": "google_reverse_tiny",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "latitude": "1.0e-5",
+            "longitude": "-17.10674000000001"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "OK",
+                    "results": [
+                        {
+                            "formatted_address": "Hlavná 1, 010 01 Žilina, Slovakia",
+                            "address_components": [
+                                {
+                                    "long_name": "1",
+                                    "short_name": "1",
+                                    "types": [
+                                        "street_number"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Hlavná",
+                                    "short_name": "Hlavná",
+                                    "types": [
+                                        "route"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Žilina",
+                                    "short_name": "ZA",
+                                    "types": [
+                                        "locality",
+                                        "political"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Žilinský kraj",
+                                    "short_name": "ZI",
+                                    "types": [
+                                        "administrative_area_level_1",
+                                        "political"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Slovakia",
+                                    "short_name": "SK",
+                                    "types": [
+                                        "country",
+                                        "political"
+                                    ]
+                                },
+                                {
+                                    "long_name": "010 01",
+                                    "short_name": "010 01",
+                                    "types": [
+                                        "postal_code"
+                                    ]
+                                }
+                            ],
+                            "geometry": {
+                                "location": {
+                                    "lat": 49.2231,
+                                    "lng": 18.7394
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=GOOGLE-SECRET&latlng=0.00001%2C-17.10674",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"Hlavn\\u00e1 1, 010 01 \\u017dilina, Slovakia\",\"street\":\"Hlavn\\u00e1\",\"city\":\"\\u017dilina\",\"region\":\"\\u017dilinsk\\u00fd kraj\",\"postalCode\":\"010 01\",\"countryIsoCode\":\"SK\",\"latitude\":49.2231,\"longitude\":18.7394,\"timezone\":\"\",\"type\":\"Geolocation\"}"
+    },
+    {
+        "name": "google_keyless",
+        "provider": "google",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "address": "x"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "OK",
+                    "results": [
+                        {
+                            "formatted_address": "X",
+                            "address_components": [
+                                {
+                                    "long_name": "Main Street 1",
+                                    "types": [
+                                        "street_address"
+                                    ]
+                                },
+                                {
+                                    "long_name": "Route",
+                                    "types": [
+                                        "route"
+                                    ]
+                                },
+                                {
+                                    "short_name": "SK",
+                                    "long_name": 7,
+                                    "types": [
+                                        "country"
+                                    ]
+                                }
+                            ],
+                            "geometry": {
+                                "location": {
+                                    "lat": 48,
+                                    "lng": "17.5"
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?address=x",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": "{\"humanReadable\":\"X\",\"street\":\"Main Street 1\",\"city\":\"\",\"region\":\"\",\"postalCode\":\"\",\"countryIsoCode\":\"SK\",\"latitude\":48,\"longitude\":17.5,\"timezone\":\"\",\"type\":\"Geolocation\"}"
+    },
+    {
+        "name": "google_zero_results",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "address": "nowhere"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "ZERO_RESULTS",
+                    "results": []
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=GOOGLE-SECRET&address=nowhere",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "google_denied",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "address": "x"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "REQUEST_DENIED",
+                    "error_message": "The provided API key GOOGLE-SECRET is invalid.",
+                    "results": []
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=GOOGLE-SECRET&address=x",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "unavailable": "Geolocation provider [google] is unavailable: REQUEST_DENIED: The provided API key [redacted] is invalid."
+    },
+    {
+        "name": "google_denied_bare",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "address": "x"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "OVER_QUERY_LIMIT"
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=GOOGLE-SECRET&address=x",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "unavailable": "Geolocation provider [google] is unavailable: OVER_QUERY_LIMIT"
+    },
+    {
+        "name": "google_no_geometry",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "address": "x"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "OK",
+                    "results": [
+                        {
+                            "formatted_address": "X"
+                        }
+                    ]
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=GOOGLE-SECRET&address=x",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "malformed": true
+    },
+    {
+        "name": "google_500",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "address": "x"
+        },
+        "responses": [
+            {
+                "body": {
+                    "status": "UNKNOWN_ERROR"
+                },
+                "status": 500
+            }
+        ],
+        "requests": [
+            {
+                "method": "GET",
+                "url": "https://maps.googleapis.com/maps/api/geocode/json?key=GOOGLE-SECRET&address=x",
+                "headers": {
+                    "accept": "application/json"
+                },
+                "body": null
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "google_ip_only",
+        "provider": "google",
+        "config": [],
+        "call": {
+            "kind": "locate",
+            "ip": "8.8.8.8"
+        },
+        "responses": [],
+        "requests": [],
+        "result": null
+    },
+    {
+        "name": "google_connection",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "locate",
+            "address": "x"
+        },
+        "responses": [
+            "connection"
+        ],
+        "requests": [],
+        "unavailable": "Geolocation provider [google] is unavailable: cURL error 7: Failed to connect for https://maps.googleapis.com/maps/api/geocode/json?key=[redacted]&address=x"
+    },
+    {
+        "name": "routes_driving",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "48.1482",
+                "17.1067"
+            ],
+            "to": [
+                "49.2",
+                "16.6068"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "originIndex": 0,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": 133000,
+                        "duration": "5400s",
+                        "condition": "ROUTE_EXISTS",
+                        "localizedValues": {
+                            "distance": {
+                                "text": "133 km"
+                            },
+                            "duration": {
+                                "text": "1 hour 30 mins"
+                            },
+                            "staticDuration": {
+                                "text": "1 hour 30 mins"
+                            }
+                        }
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48.1482,\"longitude\":17.1067}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":49.2,\"longitude\":16.6068}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": "{\"humanReadableDistance\":\"133 km\",\"distanceInMeters\":133000,\"humanReadableDuration\":\"1 hour 30 mins\",\"durationInSeconds\":5400,\"type\":\"Driving\"}"
+    },
+    {
+        "name": "routes_walking_keyless",
+        "provider": "google",
+        "config": {
+            "google": {
+                "routes_url": "https://routes.example/"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "48",
+                "17"
+            ],
+            "to": [
+                "48.001",
+                "17.0"
+            ],
+            "type": "Walking"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "status": [],
+                        "distanceMeters": "120.9",
+                        "duration": "90.5s",
+                        "condition": "ROUTE_EXISTS"
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.example/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48,\"longitude\":17}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48.001,\"longitude\":17}}}}],\"travelMode\":\"WALK\"}"
+            }
+        ],
+        "result": "{\"humanReadableDistance\":\"120 m\",\"distanceInMeters\":120,\"humanReadableDuration\":\"91 s\",\"durationInSeconds\":91,\"type\":\"Walking\"}"
+    },
+    {
+        "name": "routes_fraction",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1.0e-5",
+                "-0.0"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "duration": "160.4s",
+                        "condition": "ROUTE_EXISTS",
+                        "localizedValues": {
+                            "distance": {
+                                "text": ""
+                            },
+                            "duration": "x"
+                        }
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1.0e-5,\"longitude\":-0}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": "{\"humanReadableDistance\":\"0 m\",\"distanceInMeters\":0,\"humanReadableDuration\":\"160 s\",\"durationInSeconds\":160,\"type\":\"Driving\"}"
+    },
+    {
+        "name": "routes_not_found",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "originIndex": 0,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "condition": "ROUTE_NOT_FOUND"
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "routes_status_code",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "originIndex": 0,
+                        "destinationIndex": 0,
+                        "status": {
+                            "code": 5,
+                            "message": "Not found"
+                        },
+                        "distanceMeters": 10,
+                        "duration": "1s",
+                        "condition": "ROUTE_EXISTS"
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "routes_bad_duration",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "originIndex": 0,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": 10,
+                        "duration": "1.5m",
+                        "condition": "ROUTE_EXISTS"
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "routes_huge_meters",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "originIndex": 0,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": "99999999999999999999",
+                        "duration": "1s",
+                        "condition": "ROUTE_EXISTS"
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": "{\"humanReadableDistance\":\"9223372036854775807 m\",\"distanceInMeters\":9223372036854775807,\"humanReadableDuration\":\"1 s\",\"durationInSeconds\":1,\"type\":\"Driving\"}"
+    },
+    {
+        "name": "routes_float_meters",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "originIndex": 0,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": 1.0e+30,
+                        "duration": "1s",
+                        "condition": "ROUTE_EXISTS"
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "malformed": true
+    },
+    {
+        "name": "routes_empty",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": []
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "routes_rejected",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": {
+                    "error": {
+                        "code": 403,
+                        "message": "Routes API has not been used with key GOOGLE-SECRET.",
+                        "status": "PERMISSION_DENIED"
+                    }
+                },
+                "status": 403
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "unavailable": "Geolocation provider [google] is unavailable: PERMISSION_DENIED: Routes API has not been used with key [redacted]."
+    },
+    {
+        "name": "routes_error_element",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "error": {
+                            "code": 429,
+                            "message": "Quota exceeded.",
+                            "status": "RESOURCE_EXHAUSTED"
+                        }
+                    }
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "unavailable": "Geolocation provider [google] is unavailable: RESOURCE_EXHAUSTED: Quota exceeded."
+    },
+    {
+        "name": "routes_bare_status",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": "",
+                "status": 502
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "unavailable": "Geolocation provider [google] is unavailable: HTTP 502"
+    },
+    {
+        "name": "routes_object_body",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": {
+                    "originIndex": 0,
+                    "destinationIndex": 0,
+                    "status": [],
+                    "distanceMeters": 10,
+                    "duration": "1s",
+                    "condition": "ROUTE_EXISTS",
+                    "localizedValues": {
+                        "distance": {
+                            "text": "133 km"
+                        },
+                        "duration": {
+                            "text": "1 hour 30 mins"
+                        },
+                        "staticDuration": {
+                            "text": "1 hour 30 mins"
+                        }
+                    }
+                }
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":0,\"longitude\":0}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":1,\"longitude\":1}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": null
+    },
+    {
+        "name": "routes_connection",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "distance",
+            "from": [
+                "0",
+                "0"
+            ],
+            "to": [
+                "1",
+                "1"
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            "connection"
+        ],
+        "requests": [],
+        "unavailable": "Geolocation provider [google] is unavailable: cURL error 7: Failed to connect for https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix"
+    },
+    {
+        "name": "matrix_shuffled",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "matrix",
+            "origins": [
+                [
+                    "48",
+                    "17"
+                ],
+                [
+                    "49",
+                    "18"
+                ]
+            ],
+            "destinations": [
+                [
+                    "50",
+                    "14"
+                ],
+                [
+                    "47.5",
+                    "19"
+                ],
+                [
+                    "48.7",
+                    "21.2"
+                ]
+            ],
+            "type": "Walking"
+        },
+        "responses": [
+            {
+                "body": [
+                    {
+                        "originIndex": 1,
+                        "destinationIndex": 2,
+                        "status": [],
+                        "distanceMeters": 300,
+                        "duration": "30s",
+                        "condition": "ROUTE_EXISTS"
+                    },
+                    {
+                        "originIndex": 0,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": 100,
+                        "duration": "10s",
+                        "condition": "ROUTE_EXISTS",
+                        "localizedValues": {
+                            "distance": {
+                                "text": "133 km"
+                            },
+                            "duration": {
+                                "text": "1 hour 30 mins"
+                            },
+                            "staticDuration": {
+                                "text": "1 hour 30 mins"
+                            }
+                        }
+                    },
+                    {
+                        "destinationIndex": 1,
+                        "condition": "ROUTE_EXISTS",
+                        "duration": "20s",
+                        "distanceMeters": 200
+                    },
+                    {
+                        "originIndex": 1,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": 400,
+                        "duration": "40s",
+                        "condition": "ROUTE_NOT_FOUND"
+                    },
+                    {
+                        "originIndex": 5,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": 1,
+                        "duration": "1s",
+                        "condition": "ROUTE_EXISTS"
+                    },
+                    {
+                        "originIndex": -1,
+                        "destinationIndex": 0,
+                        "status": [],
+                        "distanceMeters": 1,
+                        "duration": "1s",
+                        "condition": "ROUTE_EXISTS"
+                    },
+                    {
+                        "originIndex": "1",
+                        "destinationIndex": 1,
+                        "condition": "ROUTE_EXISTS",
+                        "duration": "9s"
+                    },
+                    "junk"
+                ]
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48,\"longitude\":17}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":49,\"longitude\":18}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":50,\"longitude\":14}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":47.5,\"longitude\":19}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48.7,\"longitude\":21.2}}}}],\"travelMode\":\"WALK\"}"
+            }
+        ],
+        "result": "[[{\"humanReadableDistance\":\"133 km\",\"distanceInMeters\":100,\"humanReadableDuration\":\"1 hour 30 mins\",\"durationInSeconds\":10,\"type\":\"Walking\"},{\"humanReadableDistance\":\"200 m\",\"distanceInMeters\":200,\"humanReadableDuration\":\"20 s\",\"durationInSeconds\":20,\"type\":\"Walking\"},null],[null,null,{\"humanReadableDistance\":\"300 m\",\"distanceInMeters\":300,\"humanReadableDuration\":\"30 s\",\"durationInSeconds\":30,\"type\":\"Walking\"}]]"
+    },
+    {
+        "name": "matrix_rejected",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "matrix",
+            "origins": [
+                [
+                    "48",
+                    "17"
+                ]
+            ],
+            "destinations": [
+                [
+                    "50",
+                    "14"
+                ],
+                [
+                    "47.5",
+                    "19"
+                ]
+            ],
+            "type": "Driving"
+        },
+        "responses": [
+            {
+                "body": {
+                    "error": {
+                        "status": "INVALID_ARGUMENT"
+                    }
+                },
+                "status": 400
+            }
+        ],
+        "requests": [
+            {
+                "method": "POST",
+                "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+                "headers": {
+                    "accept": "application/json",
+                    "content-type": "application/json",
+                    "x-goog-api-key": "GOOGLE-SECRET",
+                    "x-goog-fieldmask": "originIndex,destinationIndex,status,condition,distanceMeters,duration,localizedValues"
+                },
+                "body": "{\"origins\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":48,\"longitude\":17}}}}],\"destinations\":[{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":50,\"longitude\":14}}}},{\"waypoint\":{\"location\":{\"latLng\":{\"latitude\":47.5,\"longitude\":19}}}}],\"travelMode\":\"DRIVE\",\"routingPreference\":\"TRAFFIC_UNAWARE\"}"
+            }
+        ],
+        "result": "[[null,null]]"
+    },
+    {
+        "name": "matrix_empty",
+        "provider": "google",
+        "config": {
+            "google": {
+                "key": "GOOGLE-SECRET"
+            }
+        },
+        "call": {
+            "kind": "matrix",
+            "origins": [],
+            "destinations": [
+                [
+                    "50",
+                    "14"
+                ]
+            ],
+            "type": "Driving"
+        },
+        "responses": [],
+        "requests": [],
+        "result": "[]"
+    }
+]

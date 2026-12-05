@@ -1,0 +1,114 @@
+[
+    {
+        "value": "\"48.1,17.1\"",
+        "passes": true
+    },
+    {
+        "value": "\" 48.1 , 17.1 \"",
+        "passes": true
+    },
+    {
+        "value": "\"91,0\"",
+        "passes": false
+    },
+    {
+        "value": "\"-90,-180\"",
+        "passes": true
+    },
+    {
+        "value": "\"abc,1\"",
+        "passes": false
+    },
+    {
+        "value": "\"1e1,0\"",
+        "passes": true
+    },
+    {
+        "value": "\"0x1A,0\"",
+        "passes": false
+    },
+    {
+        "value": "\"48.1\"",
+        "passes": false
+    },
+    {
+        "value": "\"1,2,3\"",
+        "passes": false
+    },
+    {
+        "value": "\"1,\"",
+        "passes": false
+    },
+    {
+        "value": "\",1\"",
+        "passes": false
+    },
+    {
+        "value": "[48.1,17.1]",
+        "passes": true
+    },
+    {
+        "value": "[\"48.1\",\"17.1\"]",
+        "passes": true
+    },
+    {
+        "value": "{\"latitude\":48.1,\"longitude\":17.1}",
+        "passes": true
+    },
+    {
+        "value": "{\"lat\":\"48.1\",\"lng\":\"17.1\"}",
+        "passes": true
+    },
+    {
+        "value": "{\"lat\":48.1,\"lon\":17.1}",
+        "passes": true
+    },
+    {
+        "value": "{\"latitude\":true,\"longitude\":1}",
+        "passes": false
+    },
+    {
+        "value": "[null,1]",
+        "passes": false
+    },
+    {
+        "value": "[1]",
+        "passes": false
+    },
+    {
+        "value": "{\"0\":10,\"1\":20}",
+        "passes": true
+    },
+    {
+        "value": "48.1",
+        "passes": false
+    },
+    {
+        "value": "true",
+        "passes": false
+    },
+    {
+        "value": "{\"latitude\":95,\"longitude\":0}",
+        "passes": false
+    },
+    {
+        "value": "{\"lat\":0,\"lng\":181}",
+        "passes": false
+    },
+    {
+        "value": "{\"latitude\":\"\",\"longitude\":\"1\"}",
+        "passes": false
+    },
+    {
+        "value": "\"90,180\"",
+        "passes": true
+    },
+    {
+        "value": "\"-0,-0\"",
+        "passes": true
+    },
+    {
+        "value": "{\"lat\":1,\"longitude\":2}",
+        "passes": true
+    }
+]

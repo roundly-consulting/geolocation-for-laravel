@@ -1,0 +1,166 @@
+[
+    {
+        "file": "GeoIP2-City-Test.mmdb",
+        "metadata": {
+            "node_count": 1547,
+            "record_size": 28,
+            "ip_version": 6,
+            "database_type": "GeoIP2-City",
+            "node_byte_size": 7,
+            "search_tree_size": 10829
+        },
+        "records": [
+            {
+                "ip": "2.125.160.216",
+                "record": "{\"city\":{\"geoname_id\":2655045,\"names\":{\"en\":\"Boxford\"}},\"continent\":{\"code\":\"EU\",\"geoname_id\":6255148,\"names\":{\"de\":\"Europa\",\"en\":\"Europe\",\"es\":\"Europa\",\"fr\":\"Europe\",\"ja\":\"\\u30e8\\u30fc\\u30ed\\u30c3\\u30d1\",\"pt-BR\":\"Europa\",\"ru\":\"\\u0415\\u0432\\u0440\\u043e\\u043f\\u0430\",\"zh-CN\":\"\\u6b27\\u6d32\"}},\"country\":{\"geoname_id\":2635167,\"iso_code\":\"GB\",\"names\":{\"de\":\"Vereinigtes K\\u00f6nigreich\",\"en\":\"United Kingdom\",\"es\":\"Reino Unido\",\"fr\":\"Royaume-Uni\",\"ja\":\"\\u30a4\\u30ae\\u30ea\\u30b9\",\"pt-BR\":\"Reino Unido\",\"ru\":\"\\u0412\\u0435\\u043b\\u0438\\u043a\\u043e\\u0431\\u0440\\u0438\\u0442\\u0430\\u043d\\u0438\\u044f\",\"zh-CN\":\"\\u82f1\\u56fd\"}},\"location\":{\"accuracy_radius\":100,\"latitude\":51.75,\"longitude\":-1.25,\"time_zone\":\"Europe\\/London\"},\"postal\":{\"code\":\"OX1\"},\"registered_country\":{\"geoname_id\":3017382,\"is_in_european_union\":true,\"iso_code\":\"FR\",\"names\":{\"de\":\"Frankreich\",\"en\":\"France\",\"es\":\"Francia\",\"fr\":\"France\",\"ja\":\"\\u30d5\\u30e9\\u30f3\\u30b9\\u5171\\u548c\\u56fd\",\"pt-BR\":\"Fran\\u00e7a\",\"ru\":\"\\u0424\\u0440\\u0430\\u043d\\u0446\\u0438\\u044f\",\"zh-CN\":\"\\u6cd5\\u56fd\"}},\"subdivisions\":[{\"geoname_id\":6269131,\"iso_code\":\"ENG\",\"names\":{\"en\":\"England\",\"es\":\"Inglaterra\",\"fr\":\"Angleterre\",\"pt-BR\":\"Inglaterra\"}},{\"geoname_id\":3333217,\"iso_code\":\"WBK\",\"names\":{\"en\":\"West Berkshire\",\"ru\":\"\\u0417\\u0430\\u043f\\u0430\\u0434\\u043d\\u044b\\u0439 \\u0411\\u0435\\u0440\\u043a\\u0448\\u0438\\u0440\",\"zh-CN\":\"\\u897f\\u4f2f\\u514b\\u90e1\"}}]}"
+            },
+            {
+                "ip": "81.2.69.142",
+                "record": "{\"city\":{\"geoname_id\":2643743,\"names\":{\"de\":\"London\",\"en\":\"London\",\"es\":\"Londres\",\"fr\":\"Londres\",\"ja\":\"\\u30ed\\u30f3\\u30c9\\u30f3\",\"pt-BR\":\"Londres\",\"ru\":\"\\u041b\\u043e\\u043d\\u0434\\u043e\\u043d\"}},\"continent\":{\"code\":\"EU\",\"geoname_id\":6255148,\"names\":{\"de\":\"Europa\",\"en\":\"Europe\",\"es\":\"Europa\",\"fr\":\"Europe\",\"ja\":\"\\u30e8\\u30fc\\u30ed\\u30c3\\u30d1\",\"pt-BR\":\"Europa\",\"ru\":\"\\u0415\\u0432\\u0440\\u043e\\u043f\\u0430\",\"zh-CN\":\"\\u6b27\\u6d32\"}},\"country\":{\"geoname_id\":2635167,\"iso_code\":\"GB\",\"names\":{\"de\":\"Vereinigtes K\\u00f6nigreich\",\"en\":\"United Kingdom\",\"es\":\"Reino Unido\",\"fr\":\"Royaume-Uni\",\"ja\":\"\\u30a4\\u30ae\\u30ea\\u30b9\",\"pt-BR\":\"Reino Unido\",\"ru\":\"\\u0412\\u0435\\u043b\\u0438\\u043a\\u043e\\u0431\\u0440\\u0438\\u0442\\u0430\\u043d\\u0438\\u044f\",\"zh-CN\":\"\\u82f1\\u56fd\"}},\"location\":{\"accuracy_radius\":10,\"latitude\":51.5142,\"longitude\":-0.0931,\"time_zone\":\"Europe\\/London\"},\"registered_country\":{\"geoname_id\":6252001,\"iso_code\":\"US\",\"names\":{\"de\":\"USA\",\"en\":\"United States\",\"es\":\"Estados Unidos\",\"fr\":\"\\u00c9tats-Unis\",\"ja\":\"\\u30a2\\u30e1\\u30ea\\u30ab\\u5408\\u8846\\u56fd\",\"pt-BR\":\"Estados Unidos\",\"ru\":\"\\u0421\\u0428\\u0410\",\"zh-CN\":\"\\u7f8e\\u56fd\"}},\"subdivisions\":[{\"geoname_id\":6269131,\"iso_code\":\"ENG\",\"names\":{\"en\":\"England\",\"es\":\"Inglaterra\",\"fr\":\"Angleterre\",\"pt-BR\":\"Inglaterra\"}}]}"
+            },
+            {
+                "ip": "216.160.83.56",
+                "record": "{\"city\":{\"geoname_id\":5803556,\"names\":{\"en\":\"Milton\",\"ru\":\"\\u041c\\u0438\\u043b\\u044c\\u0442\\u043e\\u043d\"}},\"continent\":{\"code\":\"NA\",\"geoname_id\":6255149,\"names\":{\"de\":\"Nordamerika\",\"en\":\"North America\",\"es\":\"Am\\u00e9rica del Norte\",\"fr\":\"Am\\u00e9rique du Nord\",\"ja\":\"\\u5317\\u30a2\\u30e1\\u30ea\\u30ab\",\"pt-BR\":\"Am\\u00e9rica do Norte\",\"ru\":\"\\u0421\\u0435\\u0432\\u0435\\u0440\\u043d\\u0430\\u044f \\u0410\\u043c\\u0435\\u0440\\u0438\\u043a\\u0430\",\"zh-CN\":\"\\u5317\\u7f8e\\u6d32\"}},\"country\":{\"geoname_id\":6252001,\"iso_code\":\"US\",\"names\":{\"de\":\"USA\",\"en\":\"United States\",\"es\":\"Estados Unidos\",\"fr\":\"\\u00c9tats-Unis\",\"ja\":\"\\u30a2\\u30e1\\u30ea\\u30ab\\u5408\\u8846\\u56fd\",\"pt-BR\":\"Estados Unidos\",\"ru\":\"\\u0421\\u0428\\u0410\",\"zh-CN\":\"\\u7f8e\\u56fd\"}},\"location\":{\"accuracy_radius\":22,\"latitude\":47.2513,\"longitude\":-122.3149,\"metro_code\":819,\"time_zone\":\"America\\/Los_Angeles\"},\"postal\":{\"code\":\"98354\"},\"registered_country\":{\"geoname_id\":2635167,\"iso_code\":\"GB\",\"names\":{\"de\":\"Vereinigtes K\\u00f6nigreich\",\"en\":\"United Kingdom\",\"es\":\"Reino Unido\",\"fr\":\"Royaume-Uni\",\"ja\":\"\\u30a4\\u30ae\\u30ea\\u30b9\",\"pt-BR\":\"Reino Unido\",\"ru\":\"\\u0412\\u0435\\u043b\\u0438\\u043a\\u043e\\u0431\\u0440\\u0438\\u0442\\u0430\\u043d\\u0438\\u044f\",\"zh-CN\":\"\\u82f1\\u56fd\"}},\"subdivisions\":[{\"geoname_id\":5815135,\"iso_code\":\"WA\",\"names\":{\"en\":\"Washington\",\"es\":\"Washington\",\"fr\":\"\\u00c9tat de Washington\",\"ja\":\"\\u30ef\\u30b7\\u30f3\\u30c8\\u30f3\\u5dde\",\"ru\":\"\\u0412\\u0430\\u0448\\u0438\\u043d\\u0433\\u0442\\u043e\\u043d\",\"zh-CN\":\"\\u534e\\u76db\\u987f\\u5dde\"}}]}"
+            },
+            {
+                "ip": "89.160.20.112",
+                "record": "{\"city\":{\"geoname_id\":2694762,\"names\":{\"de\":\"Link\\u00f6ping\",\"en\":\"Link\\u00f6ping\",\"fr\":\"Link\\u00f6ping\",\"ja\":\"\\u30ea\\u30f3\\u30b7\\u30a7\\u30fc\\u30d4\\u30f3\\u30b0\",\"zh-CN\":\"\\u6797\\u96ea\\u5e73\"}},\"continent\":{\"code\":\"EU\",\"geoname_id\":6255148,\"names\":{\"de\":\"Europa\",\"en\":\"Europe\",\"es\":\"Europa\",\"fr\":\"Europe\",\"ja\":\"\\u30e8\\u30fc\\u30ed\\u30c3\\u30d1\",\"pt-BR\":\"Europa\",\"ru\":\"\\u0415\\u0432\\u0440\\u043e\\u043f\\u0430\",\"zh-CN\":\"\\u6b27\\u6d32\"}},\"country\":{\"geoname_id\":2661886,\"is_in_european_union\":true,\"iso_code\":\"SE\",\"names\":{\"de\":\"Schweden\",\"en\":\"Sweden\",\"es\":\"Suecia\",\"fr\":\"Su\\u00e8de\",\"ja\":\"\\u30b9\\u30a6\\u30a7\\u30fc\\u30c7\\u30f3\\u738b\\u56fd\",\"pt-BR\":\"Su\\u00e9cia\",\"ru\":\"\\u0428\\u0432\\u0435\\u0446\\u0438\\u044f\",\"zh-CN\":\"\\u745e\\u5178\"}},\"location\":{\"accuracy_radius\":76,\"latitude\":58.4167,\"longitude\":15.6167,\"time_zone\":\"Europe\\/Stockholm\"},\"registered_country\":{\"geoname_id\":2921044,\"is_in_european_union\":true,\"iso_code\":\"DE\",\"names\":{\"de\":\"Deutschland\",\"en\":\"Germany\",\"es\":\"Alemania\",\"fr\":\"Allemagne\",\"ja\":\"\\u30c9\\u30a4\\u30c4\\u9023\\u90a6\\u5171\\u548c\\u56fd\",\"pt-BR\":\"Alemanha\",\"ru\":\"\\u0413\\u0435\\u0440\\u043c\\u0430\\u043d\\u0438\\u044f\",\"zh-CN\":\"\\u5fb7\\u56fd\"}},\"subdivisions\":[{\"geoname_id\":2685867,\"iso_code\":\"E\",\"names\":{\"en\":\"\\u00d6sterg\\u00f6tland County\",\"fr\":\"Comt\\u00e9 d'\\u00d6sterg\\u00f6tland\"}}]}"
+            },
+            {
+                "ip": "10.10.10.10",
+                "record": null
+            },
+            {
+                "ip": "::ffff:81.2.69.142",
+                "record": "{\"city\":{\"geoname_id\":2643743,\"names\":{\"de\":\"London\",\"en\":\"London\",\"es\":\"Londres\",\"fr\":\"Londres\",\"ja\":\"\\u30ed\\u30f3\\u30c9\\u30f3\",\"pt-BR\":\"Londres\",\"ru\":\"\\u041b\\u043e\\u043d\\u0434\\u043e\\u043d\"}},\"continent\":{\"code\":\"EU\",\"geoname_id\":6255148,\"names\":{\"de\":\"Europa\",\"en\":\"Europe\",\"es\":\"Europa\",\"fr\":\"Europe\",\"ja\":\"\\u30e8\\u30fc\\u30ed\\u30c3\\u30d1\",\"pt-BR\":\"Europa\",\"ru\":\"\\u0415\\u0432\\u0440\\u043e\\u043f\\u0430\",\"zh-CN\":\"\\u6b27\\u6d32\"}},\"country\":{\"geoname_id\":2635167,\"iso_code\":\"GB\",\"names\":{\"de\":\"Vereinigtes K\\u00f6nigreich\",\"en\":\"United Kingdom\",\"es\":\"Reino Unido\",\"fr\":\"Royaume-Uni\",\"ja\":\"\\u30a4\\u30ae\\u30ea\\u30b9\",\"pt-BR\":\"Reino Unido\",\"ru\":\"\\u0412\\u0435\\u043b\\u0438\\u043a\\u043e\\u0431\\u0440\\u0438\\u0442\\u0430\\u043d\\u0438\\u044f\",\"zh-CN\":\"\\u82f1\\u56fd\"}},\"location\":{\"accuracy_radius\":10,\"latitude\":51.5142,\"longitude\":-0.0931,\"time_zone\":\"Europe\\/London\"},\"registered_country\":{\"geoname_id\":6252001,\"iso_code\":\"US\",\"names\":{\"de\":\"USA\",\"en\":\"United States\",\"es\":\"Estados Unidos\",\"fr\":\"\\u00c9tats-Unis\",\"ja\":\"\\u30a2\\u30e1\\u30ea\\u30ab\\u5408\\u8846\\u56fd\",\"pt-BR\":\"Estados Unidos\",\"ru\":\"\\u0421\\u0428\\u0410\",\"zh-CN\":\"\\u7f8e\\u56fd\"}},\"subdivisions\":[{\"geoname_id\":6269131,\"iso_code\":\"ENG\",\"names\":{\"en\":\"England\",\"es\":\"Inglaterra\",\"fr\":\"Angleterre\",\"pt-BR\":\"Inglaterra\"}}]}"
+            },
+            {
+                "ip": "2001:218::1",
+                "record": "{\"continent\":{\"code\":\"AS\",\"geoname_id\":6255147,\"names\":{\"de\":\"Asien\",\"en\":\"Asia\",\"es\":\"Asia\",\"fr\":\"Asie\",\"ja\":\"\\u30a2\\u30b8\\u30a2\",\"pt-BR\":\"\\u00c1sia\",\"ru\":\"\\u0410\\u0437\\u0438\\u044f\",\"zh-CN\":\"\\u4e9a\\u6d32\"}},\"country\":{\"geoname_id\":1861060,\"iso_code\":\"JP\",\"names\":{\"de\":\"Japan\",\"en\":\"Japan\",\"es\":\"Jap\\u00f3n\",\"fr\":\"Japon\",\"ja\":\"\\u65e5\\u672c\",\"pt-BR\":\"Jap\\u00e3o\",\"ru\":\"\\u042f\\u043f\\u043e\\u043d\\u0438\\u044f\",\"zh-CN\":\"\\u65e5\\u672c\"}},\"location\":{\"accuracy_radius\":100,\"latitude\":35.68536,\"longitude\":139.75309,\"time_zone\":\"Asia\\/Tokyo\"},\"registered_country\":{\"geoname_id\":1861060,\"iso_code\":\"JP\",\"names\":{\"de\":\"Japan\",\"en\":\"Japan\",\"es\":\"Jap\\u00f3n\",\"fr\":\"Japon\",\"ja\":\"\\u65e5\\u672c\",\"pt-BR\":\"Jap\\u00e3o\",\"ru\":\"\\u042f\\u043f\\u043e\\u043d\\u0438\\u044f\",\"zh-CN\":\"\\u65e5\\u672c\"}}}"
+            },
+            {
+                "ip": "2a02:cf40::1",
+                "record": "{\"continent\":{\"code\":\"EU\",\"geoname_id\":6255148,\"names\":{\"de\":\"Europa\",\"en\":\"Europe\",\"es\":\"Europa\",\"fr\":\"Europe\",\"ja\":\"\\u30e8\\u30fc\\u30ed\\u30c3\\u30d1\",\"pt-BR\":\"Europa\",\"ru\":\"\\u0415\\u0432\\u0440\\u043e\\u043f\\u0430\",\"zh-CN\":\"\\u6b27\\u6d32\"}},\"country\":{\"geoname_id\":3144096,\"iso_code\":\"NO\",\"names\":{\"de\":\"Norwegen\",\"en\":\"Norway\",\"es\":\"Noruega\",\"fr\":\"Norv\\u00e8ge\",\"ja\":\"\\u30ce\\u30eb\\u30a6\\u30a7\\u30fc\\u738b\\u56fd\",\"pt-BR\":\"Noruega\",\"ru\":\"\\u041d\\u043e\\u0440\\u0432\\u0435\\u0433\\u0438\\u044f\",\"zh-CN\":\"\\u632a\\u5a01\"}},\"location\":{\"accuracy_radius\":100,\"latitude\":62,\"longitude\":10,\"time_zone\":\"Europe\\/Oslo\"},\"registered_country\":{\"geoname_id\":3144096,\"iso_code\":\"NO\",\"names\":{\"de\":\"Norwegen\",\"en\":\"Norway\",\"es\":\"Noruega\",\"fr\":\"Norv\\u00e8ge\",\"ja\":\"\\u30ce\\u30eb\\u30a6\\u30a7\\u30fc\\u738b\\u56fd\",\"pt-BR\":\"Noruega\",\"ru\":\"\\u041d\\u043e\\u0440\\u0432\\u0435\\u0433\\u0438\\u044f\",\"zh-CN\":\"\\u632a\\u5a01\"}}}"
+            },
+            {
+                "ip": "175.16.199.0",
+                "record": "{\"city\":{\"geoname_id\":2038180,\"names\":{\"de\":\"Ch\\u00e1ngch\\u016bn\",\"en\":\"Changchun\",\"fr\":\"Changchun\",\"ja\":\"\\u9577\\u6625\\u5e02\",\"ru\":\"\\u0427\\u0430\\u043d\\u0447\\u0443\\u043d\\u044c\",\"zh-CN\":\"\\u957f\\u6625\"}},\"continent\":{\"code\":\"AS\",\"geoname_id\":6255147,\"names\":{\"de\":\"Asien\",\"en\":\"Asia\",\"es\":\"Asia\",\"fr\":\"Asie\",\"ja\":\"\\u30a2\\u30b8\\u30a2\",\"pt-BR\":\"\\u00c1sia\",\"ru\":\"\\u0410\\u0437\\u0438\\u044f\",\"zh-CN\":\"\\u4e9a\\u6d32\"}},\"country\":{\"geoname_id\":1814991,\"iso_code\":\"CN\",\"names\":{\"de\":\"China\",\"en\":\"China\",\"es\":\"China\",\"fr\":\"Chine\",\"ja\":\"\\u4e2d\\u56fd\",\"pt-BR\":\"China\",\"ru\":\"\\u041a\\u0438\\u0442\\u0430\\u0439\",\"zh-CN\":\"\\u4e2d\\u56fd\"}},\"location\":{\"accuracy_radius\":100,\"latitude\":43.88,\"longitude\":125.3228,\"time_zone\":\"Asia\\/Harbin\"},\"registered_country\":{\"geoname_id\":1814991,\"iso_code\":\"CN\",\"names\":{\"de\":\"China\",\"en\":\"China\",\"es\":\"China\",\"fr\":\"Chine\",\"ja\":\"\\u4e2d\\u56fd\",\"pt-BR\":\"China\",\"ru\":\"\\u041a\\u0438\\u0442\\u0430\\u0439\",\"zh-CN\":\"\\u4e2d\\u56fd\"}},\"subdivisions\":[{\"geoname_id\":2036500,\"iso_code\":\"22\",\"names\":{\"en\":\"Jilin Sheng\",\"zh-CN\":\"\\u5409\\u6797\"}}]}"
+            }
+        ]
+    },
+    {
+        "file": "MaxMind-DB-test-decoder.mmdb",
+        "metadata": {
+            "node_count": 426,
+            "record_size": 24,
+            "ip_version": 6,
+            "database_type": "MaxMind DB Decoder Test",
+            "node_byte_size": 6,
+            "search_tree_size": 2556
+        },
+        "records": [
+            {
+                "ip": "::1.1.1.0",
+                "record": "{\"array\":[1,2,3],\"boolean\":true,\"bytes\":\"\\u0000\\u0000\\u0000*\",\"double\":42.123456,\"float\":1.100000023841858,\"int32\":-268435456,\"map\":{\"mapX\":{\"arrayX\":[7,8,9],\"utf8_stringX\":\"hello\"}},\"uint128\":\"0x1000000000000000000000000000000\",\"uint16\":100,\"uint32\":268435456,\"uint64\":1152921504606846976,\"utf8_string\":\"unicode! \\u262f - \\u266b\"}"
+            },
+            {
+                "ip": "::1.1.1.1",
+                "record": "{\"array\":[1,2,3],\"boolean\":true,\"bytes\":\"\\u0000\\u0000\\u0000*\",\"double\":42.123456,\"float\":1.100000023841858,\"int32\":-268435456,\"map\":{\"mapX\":{\"arrayX\":[7,8,9],\"utf8_stringX\":\"hello\"}},\"uint128\":\"0x1000000000000000000000000000000\",\"uint16\":100,\"uint32\":268435456,\"uint64\":1152921504606846976,\"utf8_string\":\"unicode! \\u262f - \\u266b\"}"
+            },
+            {
+                "ip": "::1.1.1.2",
+                "record": "{\"array\":[1,2,3],\"boolean\":true,\"bytes\":\"\\u0000\\u0000\\u0000*\",\"double\":42.123456,\"float\":1.100000023841858,\"int32\":-268435456,\"map\":{\"mapX\":{\"arrayX\":[7,8,9],\"utf8_stringX\":\"hello\"}},\"uint128\":\"0x1000000000000000000000000000000\",\"uint16\":100,\"uint32\":268435456,\"uint64\":1152921504606846976,\"utf8_string\":\"unicode! \\u262f - \\u266b\"}"
+            },
+            {
+                "ip": "::1.1.1.3",
+                "record": "{\"array\":[1,2,3],\"boolean\":true,\"bytes\":\"\\u0000\\u0000\\u0000*\",\"double\":42.123456,\"float\":1.100000023841858,\"int32\":-268435456,\"map\":{\"mapX\":{\"arrayX\":[7,8,9],\"utf8_stringX\":\"hello\"}},\"uint128\":\"0x1000000000000000000000000000000\",\"uint16\":100,\"uint32\":268435456,\"uint64\":1152921504606846976,\"utf8_string\":\"unicode! \\u262f - \\u266b\"}"
+            },
+            {
+                "ip": "::0.0.0.0",
+                "record": "{\"array\":[],\"boolean\":false,\"bytes\":\"\",\"double\":0,\"float\":0,\"int32\":0,\"map\":[],\"uint128\":0,\"uint16\":0,\"uint32\":0,\"uint64\":0,\"utf8_string\":\"\"}"
+            },
+            {
+                "ip": "1.1.1.0",
+                "record": "{\"array\":[1,2,3],\"boolean\":true,\"bytes\":\"\\u0000\\u0000\\u0000*\",\"double\":42.123456,\"float\":1.100000023841858,\"int32\":-268435456,\"map\":{\"mapX\":{\"arrayX\":[7,8,9],\"utf8_stringX\":\"hello\"}},\"uint128\":\"0x1000000000000000000000000000000\",\"uint16\":100,\"uint32\":268435456,\"uint64\":1152921504606846976,\"utf8_string\":\"unicode! \\u262f - \\u266b\"}"
+            },
+            {
+                "ip": "::2.2.0.0",
+                "record": "{\"array\":[1,2,3],\"boolean\":true,\"bytes\":\"\\u0000\\u0000\\u0000*\",\"double\":42.123456,\"float\":1.100000023841858,\"int32\":-268435456,\"map\":{\"mapX\":{\"arrayX\":[7,8,9],\"utf8_stringX\":\"hello\"}},\"uint128\":\"0x1000000000000000000000000000000\",\"uint16\":100,\"uint32\":268435456,\"uint64\":1152921504606846976,\"utf8_string\":\"unicode! \\u262f - \\u266b\"}"
+            }
+        ]
+    },
+    {
+        "file": "MaxMind-DB-test-ipv4-24.mmdb",
+        "metadata": {
+            "node_count": 163,
+            "record_size": 24,
+            "ip_version": 4,
+            "database_type": "Test",
+            "node_byte_size": 6,
+            "search_tree_size": 978
+        },
+        "records": [
+            {
+                "ip": "1.1.1.1",
+                "record": "{\"ip\":\"1.1.1.1\"}"
+            },
+            {
+                "ip": "1.1.1.3",
+                "record": "{\"ip\":\"1.1.1.2\"}"
+            },
+            {
+                "ip": "1.1.1.32",
+                "record": "{\"ip\":\"1.1.1.32\"}"
+            },
+            {
+                "ip": "255.255.255.255",
+                "record": null
+            },
+            {
+                "ip": "::1",
+                "record": null
+            },
+            {
+                "ip": "1.1.1.15",
+                "record": "{\"ip\":\"1.1.1.8\"}"
+            }
+        ]
+    },
+    {
+        "file": "MaxMind-DB-test-ipv6-32.mmdb",
+        "metadata": {
+            "node_count": 415,
+            "record_size": 32,
+            "ip_version": 6,
+            "database_type": "Test",
+            "node_byte_size": 8,
+            "search_tree_size": 3320
+        },
+        "records": [
+            {
+                "ip": "::1:ffff:ffff",
+                "record": "{\"ip\":\"::1:ffff:ffff\"}"
+            },
+            {
+                "ip": "::2:0:40",
+                "record": "{\"ip\":\"::2:0:40\"}"
+            },
+            {
+                "ip": "::2:0:50",
+                "record": "{\"ip\":\"::2:0:50\"}"
+            },
+            {
+                "ip": "1.1.1.1",
+                "record": null
+            },
+            {
+                "ip": "::0:0:0:1",
+                "record": null
+            },
+            {
+                "ip": "::2:0:58",
+                "record": "{\"ip\":\"::2:0:58\"}"
+            }
+        ]
+    }
+]

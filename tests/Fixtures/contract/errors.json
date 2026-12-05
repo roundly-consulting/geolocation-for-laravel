@@ -1,0 +1,81 @@
+{
+    "messages": {
+        "latitude": "Latitude [91] is out of the range [-90, 90].",
+        "latitude_fraction": "Latitude [-90.5] is out of the range [-90, 90].",
+        "latitude_nan": "Latitude [NAN] is out of the range [-90, 90].",
+        "longitude": "Longitude [-181.5] is out of the range [-180, 180].",
+        "longitude_inf": "Longitude [INF] is out of the range [-180, 180].",
+        "unknown_provider": "No geolocation provider is registered under the name [nominatim].",
+        "unavailable": "Geolocation provider [google] is unavailable: cURL error 28: timed out for https://maps.googleapis.com/maps/api/geocode/json?key=[redacted]&address=x",
+        "rejected": "Geolocation provider [google] is unavailable: REQUEST_DENIED: The provided API key [redacted] is invalid.",
+        "rate_limit": "Rate limit for provider [ipinfo] exceeded. Retry in 3 second(s).",
+        "rate_limit_retry_after": "3",
+        "database_path_unset": "No MaxMind database path is configured (geolocation.services.maxmind_database.path).",
+        "database_path": "The MaxMind database at [/srv/GeoLite2-City.mmdb] does not exist or is not readable.",
+        "database_missing_unset": "No MaxMind database path is configured (geolocation.services.maxmind_database.path). Download it by configuring a MaxMind account ID and license key, then running: php artisan geolocation:db:update",
+        "database_missing": "The MaxMind database at [/srv/GeoLite2-City.mmdb] does not exist. Download it by configuring a MaxMind account ID and license key, then running: php artisan geolocation:db:update",
+        "license_key": "A MaxMind license key is required. Set MAXMIND_LICENSE_KEY (geolocation.services.maxmind_database.license_key).",
+        "destination": "No destination path is configured. Set MAXMIND_DB_PATH (geolocation.services.maxmind_database.path) or pass a path.",
+        "download_failed": "Download failed: HTTP 401 for https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-City&license_key=[redacted]&suffix=tar.gz",
+        "unpack_failed": "Could not unpack the database: The downloaded archive is not valid gzip data.",
+        "no_member": "Could not unpack the database: No .mmdb file was found inside the [GeoLite2-City] archive.",
+        "metadata": "The MaxMind database is corrupt: metadata marker not found.",
+        "truncated": "The MaxMind database is corrupt: unexpected end of file.",
+        "malformed": "The MaxMind database is corrupt: unknown data type [13]."
+    },
+    "redactions": [
+        {
+            "message": "GET https://x.test/?key=AbC&ip=1",
+            "secrets": [],
+            "redacted": "GET https://x.test/?key=[redacted]&ip=1"
+        },
+        {
+            "message": "GET https://x.test/?KEY=AbC&Api_Key=z#frag",
+            "secrets": [],
+            "redacted": "GET https://x.test/?KEY=[redacted]&Api_Key=[redacted]#frag"
+        },
+        {
+            "message": "https://x.test/?license_key=l1&token=t&access_token=a b",
+            "secrets": [],
+            "redacted": "https://x.test/?license_key=[redacted]&token=[redacted]&access_token=[redacted] b"
+        },
+        {
+            "message": "https://x.test/?monkey=1&key=",
+            "secrets": [],
+            "redacted": "https://x.test/?monkey=1&key=[redacted]"
+        },
+        {
+            "message": "token=abc",
+            "secrets": [],
+            "redacted": "token=abc"
+        },
+        {
+            "message": "?token=abc&key=def",
+            "secrets": [],
+            "redacted": "?token=[redacted]&key=[redacted]"
+        },
+        {
+            "message": "the secret a b+c/d leaked as a%20b%2Bc%2Fd and a+b%2Bc%2Fd",
+            "secrets": [
+                "a b+c/d"
+            ],
+            "redacted": "the secret [redacted] leaked as [redacted] and [redacted]"
+        },
+        {
+            "message": "nothing to hide",
+            "secrets": [
+                "",
+                null,
+                "absent"
+            ],
+            "redacted": "nothing to hide"
+        },
+        {
+            "message": "header X-Goog-Api-Key: GOOGLE-SECRET failed",
+            "secrets": [
+                "GOOGLE-SECRET"
+            ],
+            "redacted": "header X-Goog-Api-Key: [redacted] failed"
+        }
+    ]
+}
