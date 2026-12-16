@@ -6,6 +6,8 @@ All notable changes to `geolocation-for-laravel` are documented in this file. Th
 
 ## Unreleased
 
+## 3.0.1 - 2026-12-16
+
 ### Fixed
 
 - The Google Routes API request followed redirects, and the HTTP client forwards the custom `X-Goog-Api-Key` header to
